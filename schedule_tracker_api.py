@@ -402,7 +402,6 @@ def _task_out(t: Dict[str, Any]) -> Dict[str, Any]:
         "notified_near": bool(t.get("notified_near")), "notified_over": bool(t.get("notified_over")),
     }
 
-
 def _schedule_out(s: Dict[str, Any], tasks: List[Dict[str, Any]]) -> Dict[str, Any]:
     return {
         "id": str(s["id"]), "label": s["label"], "description": s.get("description") or "",
@@ -422,7 +421,7 @@ def _load_schedule(tx: _Tx, user_id: int, schedule_id) -> Dict[str, Any]:
     tasks = tx.all("SELECT * FROM tasks WHERE schedule_id = %s", (s["id"],))
     return _schedule_out(s, tasks)
 
-
+# n + 1 problem
 def _all_schedules(tx: _Tx, user_id: int) -> List[Dict[str, Any]]:
     rows = tx.all("SELECT * FROM schedules WHERE user_id = %s ORDER BY schedule_date", (user_id,))
     tasks = tx.all("SELECT * FROM tasks WHERE user_id = %s", (user_id,))
