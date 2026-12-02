@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+pydantic
+jinja2
+itsdangerous
+mysql-connector-python
+openpyxl
+reportlab
